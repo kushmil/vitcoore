@@ -1,1110 +1,358 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Anshu Rajhans — Full Stack Developer Portfolio</title>
-    
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anshu Rajhans | Frontend Developer &amp; Creator</title>
+<meta name="description" content="Anshu Rajhans (anshu.cq) is a solo frontend developer and creator from India building premium single-file web apps, PWAs and interactive experiences.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:title" content="Anshu Rajhans | Frontend Developer &amp; Creator">
+<meta property="og:description" content="Premium single-file web apps, PWAs and interactive experiences. No frameworks, no build step.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Anshu Rajhans","alternateName":"anshu.cq","jobTitle":"Frontend Developer","email":"mailto:vitcoore@gmail.com","sameAs":["https://instagram.com/anshu.cq","https://youtube.com/@Vitcoore","https://x.com/Vitcoore"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('pf2-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+<style>
+:root{--bg:#09090b;--bg2:#101013;--card:#141418;--text:#f4f1ec;--sub:#9b9ba4;--line:rgba(255,255,255,.1);--ac:#ff2b3a;--ac2:#ff7a45;--glass:rgba(9,9,11,.62);--art:rgba(255,255,255,.07);--art2:rgba(255,255,255,.2);--disp:"Bricolage Grotesque",-apple-system,"Helvetica Neue",sans-serif;--body:Inter,-apple-system,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+html.light{--bg:#f5f0ea;--bg2:#ece6de;--card:#fff;--text:#121212;--sub:#6b6560;--line:rgba(0,0,0,.13);--ac:#e11d2e;--ac2:#ff6a3d;--glass:rgba(245,240,234,.7);--art:rgba(0,0,0,.06);--art2:rgba(0,0,0,.18)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
+body.lock{overflow:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:400;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ac);color:#fff}:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}
+.wide{width:min(1680px,calc(100% - 40px));margin:0 auto}
+section{padding:clamp(80px,12vw,180px) 0}
+.mono{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--sub)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,6vw,80px)}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(44px,9vw,150px);line-height:.92;letter-spacing:-.05em}
+h2 em{font-style:normal;color:var(--ac)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:18px 32px;border-radius:999px;background:var(--ac);color:#fff;font-weight:600;font-size:16px;transition:transform .25s,box-shadow .3s;box-shadow:0 10px 40px color-mix(in srgb,var(--ac) 40%,transparent)}
+.btn.o{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}.btn:hover{transform:translateY(-3px)}
+.btn svg,.arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.s{fill:none;stroke:var(--art2);stroke-width:3;stroke-linecap:round}.a{fill:var(--art)}.b{fill:var(--art2)}.cc{fill:var(--ac)}.w{fill:#fff}
+.wl{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.live{animation:pu 2.6s ease-in-out infinite}.d1{animation-delay:.4s}.d2{animation-delay:.8s}@keyframes pu{0%,100%{opacity:.35}50%{opacity:1}}
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['var(--font-primary, Inter)', 'sans-serif'],
-                        syne: ['Syne', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
-                    },
-                    colors: {
-                        orangeAccent: 'var(--accent-color, #FF4F18)',
-                        darkBg: '#0D0D0D',
-                        cardDark: '#161616',
-                    },
-                    screens: {
-                        'xs': '375px',
-                    },
-                    animation: {
-                        'spin-slow': 'spin 12s linear infinite',
-                    }
-                }
-            }
-        }
-    </script>
+#ld{position:fixed;inset:0;z-index:500;background:#09090b;color:#f4f1ec;display:flex;flex-direction:column;justify-content:space-between;padding:28px;transition:transform .95s cubic-bezier(.77,0,.18,1)}
+#ld.out{transform:translateY(-100%)}
+#ld .big{font-family:var(--disp);font-weight:800;font-size:clamp(100px,26vw,420px);line-height:.8;letter-spacing:-.06em;align-self:flex-end}#ld small{font-size:.22em;color:#ff2b3a}
+#ld .row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#9b9ba4}
+#ld .bar{position:absolute;left:0;bottom:0;height:5px;background:#ff2b3a;width:0}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));z-index:300}
+#cur{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--ac);pointer-events:none;z-index:450;transition:width .3s,height .3s,margin .3s;display:none}
+#cur.hov{width:68px;height:68px;margin:-34px 0 0 -34px;background:color-mix(in srgb,var(--ac) 22%,transparent);box-shadow:0 0 0 1.5px var(--ac)}
+@media(hover:hover) and (pointer:fine){#cur{display:block}}
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Sora:wght@300;400;600;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:max(18px,env(safe-area-inset-top)) 0 18px;transition:background .3s}
+.nav.sc{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.nav .wide{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:-.05em}.logo span{color:var(--ac)}
+.nr{display:flex;gap:10px;align-items:center}
+.ib{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sun{display:none}html.light .sun{display:block}html.light .moon{display:none}
+.menu{height:46px;padding:0 22px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;display:flex;align-items:center;gap:10px}
+.menu i{width:16px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor;margin-top:-5px}
+.mo{position:fixed;inset:0;z-index:190;background:var(--bg2);display:flex;flex-direction:column;justify-content:center;padding:100px 0 40px;transform:translateY(-100%);transition:transform .8s cubic-bezier(.77,0,.18,1)}
+.mo.on{transform:none}
+.mo a.l{display:flex;align-items:baseline;gap:18px;font-family:var(--disp);font-weight:700;font-size:clamp(44px,10vw,140px);letter-spacing:-.05em;line-height:1.02;transition:color .3s,padding .4s}
+.mo a.l span{font-family:var(--mono);font-size:13px;color:var(--sub);letter-spacing:0}.mo a.l:hover{color:var(--ac);padding-left:20px}
+.mo .ft{display:flex;gap:24px;flex-wrap:wrap;margin-top:36px}
 
-    <!-- SweetAlert2 CSS & JS CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+.hero{position:relative;min-height:100svh;padding:110px 0 34px;display:flex;flex-direction:column;overflow:hidden}
+.glow{position:absolute;width:70vw;height:70vw;right:-15vw;top:-10vw;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 45%,transparent),transparent 65%);filter:blur(40px);animation:gl 14s ease-in-out infinite alternate;pointer-events:none}
+.glow.g2{left:-25vw;right:auto;top:auto;bottom:-30vw;width:60vw;height:60vw;background:radial-gradient(circle,color-mix(in srgb,var(--ac2) 28%,transparent),transparent 65%);animation-duration:18s}
+@keyframes gl{to{transform:translate(-6vw,5vw) scale(1.12)}}
+.hero .wide{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:9px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pg 2s infinite}@keyframes pg{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 transparent}}
+.stage{position:relative;flex:1;display:flex;align-items:flex-end;min-height:60svh;margin:16px 0 26px}
+.pic{position:absolute;right:clamp(0px,6vw,110px);top:0;bottom:0;max-height:100%;aspect-ratio:9/16;border-radius:34px;overflow:hidden;box-shadow:0 40px 120px color-mix(in srgb,var(--ac) 35%,transparent);clip-path:inset(0 0 100% 0)}
+body.ready .pic{clip-path:inset(0);transition:clip-path 1.4s .5s cubic-bezier(.7,0,.2,1)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transform:translateY(var(--py,0)) scale(1.18)}
+.big{position:relative;z-index:2;font-family:var(--disp);font-weight:800;font-size:clamp(60px,16.4vw,300px);line-height:.84;letter-spacing:-.06em;text-transform:uppercase}
+.ln{display:block;overflow:hidden;padding-bottom:.04em}.ln span{display:inline-block;transform:translateY(112%)}
+body.ready .ln span{transform:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .35s)}
+.ln:nth-child(2) span{color:transparent;-webkit-text-stroke:clamp(1.5px,.2vw,3px) var(--text)}
+.sup{font-size:.14em;vertical-align:top;font-style:normal;-webkit-text-stroke:0;color:var(--ac)}
+.hb{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+.fade{opacity:0;transform:translateY(24px)}body.ready .fade{opacity:1;transform:none;transition:opacity 1s 1.2s,transform 1s 1.2s}
+.role{font-family:var(--disp);font-size:clamp(22px,2.8vw,40px);letter-spacing:-.03em;line-height:1.15;margin-bottom:10px}
+.ty{color:var(--ac)}.cur{display:inline-block;width:3px;height:.8em;background:var(--ac);margin-left:4px;vertical-align:-.06em;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.hb p.d{color:var(--sub);max-width:560px;font-size:17px;margin-bottom:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.scroll{display:flex;flex-direction:column;align-items:center;gap:12px;writing-mode:vertical-rl}.scroll i{width:1px;height:70px;background:linear-gradient(var(--ac),transparent);animation:sd 2s ease-in-out infinite}@keyframes sd{50%{transform:scaleY(.4);transform-origin:top}}
+@media(max-width:700px){.hb{grid-template-columns:1fr}.scroll{display:none}.pic{right:-4%;opacity:.9}}
 
-    <!-- iziToast CSS & JS CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/css/iziToast.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/js/iziToast.min.js"></script>
+.mq{overflow:hidden;padding:30px 0;border-block:1px solid var(--line);background:var(--bg2)}
+.mt{display:flex;width:max-content;animation:mqa 38s linear infinite}.mq:hover .mt{animation-play-state:paused}
+.mt span{font-family:var(--disp);font-weight:800;font-size:clamp(48px,9vw,140px);letter-spacing:-.05em;line-height:1;text-transform:uppercase;white-space:nowrap;padding-right:.5em;position:relative}
+.mt span:nth-child(even){color:transparent;-webkit-text-stroke:clamp(1px,.15vw,2px) var(--text)}
+.mt span:after{content:"✦";color:var(--ac);font-size:.4em;position:absolute;right:.1em;top:50%;transform:translateY(-50%);-webkit-text-stroke:0}
+@keyframes mqa{to{transform:translateX(-50%)}}
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+.stmt{font-family:var(--disp);font-weight:600;font-size:clamp(28px,4.6vw,76px);line-height:1.12;letter-spacing:-.04em;max-width:1400px}
+.stmt .w{opacity:.14;transition:opacity .2s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(50px,8vw,110px);border-top:1px solid var(--line)}
+.stat{padding:34px 0 0}.stat+.stat{padding-left:clamp(16px,3vw,48px);border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(56px,11vw,180px);letter-spacing:-.06em;line-height:.9}.stat b em{font-style:normal;color:var(--ac)}
+@media(max-width:640px){.stats{grid-template-columns:1fr}.stat+.stat{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:24px}}
 
-    <style>
-        body, section, div, h1, h2, p, span, a, svg, button {
-            transition: background-color 0.4s ease, border-color 0.4s ease, color 0.3s ease, transform 0.3s ease;
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0D0D0D;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--accent-color, #FF4F18);
-            border-radius: 4px;
-        }
-        .glass-panel {
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-        }
-        @keyframes progress-grow {
-            0% { width: 0%; }
-            100% { width: 100%; }
-        }
-        .animate-progress-grow {
-            animation: progress-grow 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-    </style>
+.wr{display:grid;grid-template-columns:80px 1fr auto 64px;gap:24px;align-items:center;padding:clamp(24px,3.4vw,46px) 0;border-top:1px solid var(--line);cursor:pointer;transition:padding .5s cubic-bezier(.2,.8,.2,1),color .3s}
+.wr:last-child{border-bottom:1px solid var(--line)}
+.wr .n{font-family:var(--mono);font-size:14px;color:var(--sub)}
+.wr h3{font-family:var(--disp);font-weight:700;font-size:clamp(34px,7vw,120px);letter-spacing:-.05em;line-height:1}
+.arr{width:64px;height:64px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;transition:.4s}
+.wr:hover{padding-left:28px;color:var(--ac)}.wr:hover .arr{background:var(--ac);color:#fff;box-shadow:none;transform:rotate(-45deg)}
+.wr.rv,.sr.rv{transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),padding .5s cubic-bezier(.2,.8,.2,1),color .3s}.tl.rv{transition:opacity .9s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.pv{display:none}
+#fp{position:fixed;left:0;top:0;width:min(380px,30vw);aspect-ratio:12/7;border-radius:28px;background:var(--card);padding:26px;box-shadow:0 40px 100px rgba(0,0,0,.45),0 0 0 1px var(--line);pointer-events:none;z-index:150;opacity:0;scale:.7;transition:opacity .25s,scale .45s cubic-bezier(.2,.8,.2,1)}
+#fp.on{opacity:1;scale:1}#fp svg{width:100%;height:100%;display:block}
+@media(hover:none),(max-width:760px){#fp{display:none}.wr{grid-template-columns:34px 1fr 48px;gap:14px}.wr .mono.c{display:none}.arr{width:48px;height:48px}.pv{display:block;grid-column:1/-1;height:160px;border-radius:22px;background:var(--card);padding:16px}.pv svg{width:100%;height:100%}}
+
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(230px,auto);gap:16px}
+.tl{border-radius:34px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:30px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tl:hover{transform:translateY(-6px)}
+.tl h3{font-family:var(--disp);font-weight:700;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.04em;line-height:1.1}
+.t1{grid-column:span 2;grid-row:span 2}.t2{grid-column:span 2}.t5{grid-column:span 3}
+pre{font-family:var(--mono);font-size:clamp(12px,1.25vw,16px);line-height:1.8;white-space:pre-wrap;color:var(--text)}.k{color:var(--ac)}.q{color:#ffb86c}.cm{color:var(--sub)}
+pre b:last-child:after{content:"";display:inline-block;width:8px;height:1em;background:var(--ac);vertical-align:-.15em;animation:bl 1s steps(1) infinite}
+.scene{perspective:700px;flex:1;display:grid;place-items:center;min-height:120px}
+.cube{width:96px;height:96px;position:relative;transform-style:preserve-3d;animation:spn 14s linear infinite}
+.cube i{position:absolute;inset:0;border:1.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 9%,transparent)}
+.cube i:nth-child(1){transform:translateZ(48px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(48px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(48px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(48px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(48px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(48px)}
+@keyframes spn{to{transform:rotateX(360deg) rotateY(360deg)}}
+.zero{font-family:var(--disp);font-weight:800;font-size:clamp(90px,10vw,170px);letter-spacing:-.07em;line-height:.8;color:var(--ac)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{padding:9px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:500;transition:.25s}.tags span:hover{background:var(--ac);color:#fff;box-shadow:none}
+.tl svg.g{width:100%;flex:1;min-height:110px}
+.pong{animation:bx 1.9s linear infinite alternate}.pong2{animation:by 1.1s linear infinite alternate}.pad{animation:pd 2s ease-in-out infinite alternate}
+@keyframes bx{to{translate:70px 0}}@keyframes by{to{translate:0 36px}}@keyframes pd{to{translate:0 30px}}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.t1,.t2,.t5{grid-column:span 2}}@media(max-width:560px){.bento{grid-template-columns:1fr}.t1,.t2,.t5{grid-column:auto}}
+
+.sr{display:grid;grid-template-columns:80px 1fr 1fr 64px;gap:24px;align-items:center;padding:clamp(26px,3vw,40px) 0;border-top:1px solid var(--line);transition:padding .5s cubic-bezier(.2,.8,.2,1),color .3s}
+.sr:last-child{border-bottom:1px solid var(--line)}.sr h3{font-family:var(--disp);font-weight:700;font-size:clamp(30px,5vw,80px);letter-spacing:-.05em;line-height:1}.sr p{color:var(--sub);font-size:17px;max-width:460px}
+.sr:hover{padding-left:24px;color:var(--ac)}.sr:hover .arr{background:var(--ac);color:#fff;box-shadow:none;transform:rotate(-45deg)}
+@media(max-width:800px){.sr{grid-template-columns:34px 1fr 48px}.sr p{grid-column:2/3}.sr .arr{grid-row:1;grid-column:3;width:48px;height:48px}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(60px,8vw,120px)}
+.steps div{border-radius:30px;padding:28px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.steps b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(64px,7vw,110px);line-height:.9;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--ac)}
+.steps h3{font-family:var(--disp);font-size:24px;letter-spacing:-.03em;margin:18px 0 6px}.steps p{color:var(--sub);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+.ct{text-align:center}
+.ct h2{font-size:clamp(48px,11vw,190px)}
+.mail{display:inline-block;margin:clamp(30px,5vw,60px) 0;font-family:var(--disp);font-weight:600;font-size:clamp(24px,5.4vw,84px);letter-spacing:-.045em;background:linear-gradient(var(--ac),var(--ac)) 0 100%/0 3px no-repeat;transition:background-size .5s,color .3s;overflow-wrap:anywhere}.mail:hover{background-size:100% 3px;color:var(--ac)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);text-align:left;margin-top:clamp(30px,5vw,70px)}
+@media(max-width:800px){.cg{grid-template-columns:1fr}}
+form{display:flex;flex-direction:column;gap:14px}
+.fld{width:100%;border:0;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--text);font:400 17px var(--body);padding:20px 24px;outline:none;resize:vertical;transition:box-shadow .25s}.fld:focus{box-shadow:inset 0 0 0 2px var(--ac)}.fld::placeholder{color:var(--sub)}
+.soc a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-top:1px solid var(--line);font-family:var(--disp);font-weight:600;font-size:clamp(22px,2.6vw,36px);letter-spacing:-.04em;transition:padding .4s,color .3s}.soc a:last-child{border-bottom:1px solid var(--line)}.soc a:hover{padding-left:16px;color:var(--ac)}
+.soc a small{font-family:var(--mono);font-size:12px;color:var(--sub);letter-spacing:.04em;font-weight:400}
+footer{overflow:hidden;padding:60px 0 30px}
+.fn{font-family:var(--disp);font-weight:800;font-size:clamp(70px,22vw,400px);line-height:.78;letter-spacing:-.07em;text-align:center;color:transparent;-webkit-text-stroke:2px var(--line);transition:-webkit-text-stroke-color .5s,color .5s;user-select:none}.fn:hover{-webkit-text-stroke-color:var(--ac)}
+.fr{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:34px}
+
+.scrim{position:fixed;inset:0;z-index:350;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}.scrim.on{opacity:1;pointer-events:auto}
+.sheet{width:min(860px,100%);max-height:92svh;overflow:auto;background:var(--bg2);border-radius:36px;padding:clamp(20px,3vw,40px);box-shadow:0 0 0 1px var(--line);transform:translateY(40px) scale(.96);transition:transform .5s cubic-bezier(.2,.8,.2,1)}.scrim.on .sheet{transform:none}
+.sheet .art{aspect-ratio:2.2/1;border-radius:26px;background:var(--card);padding:22px;margin-bottom:26px}.sheet .art svg{width:100%;height:100%}
+.sheet h3{font-family:var(--disp);font-weight:700;font-size:clamp(34px,5vw,64px);letter-spacing:-.05em;line-height:1;margin:8px 0 14px}.sheet p{color:var(--sub);font-size:18px;margin-bottom:16px}
+.sheet ul{margin:0 0 20px 20px;color:var(--sub);line-height:1.9}.sheet .tags{margin-bottom:24px}.sheet .acts{display:flex;gap:12px;flex-wrap:wrap}
+#tt{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:13px 22px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:420}#tt.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.fade{opacity:1;transform:none}.ln span{transform:none}.pic{clip-path:none}.stmt .w{opacity:1}}
+</style>
 </head>
-<body class="bg-stone-50 text-neutral-900 dark:bg-darkBg dark:text-neutral-100 font-sans overflow-x-hidden antialiased">
+<body class="lock">
 
-    <!-- SPLASH SCREEN OVERLAY -->
-    <div id="splash-screen" class="fixed inset-0 z-[100] bg-slate-950 flex flex-col items-center justify-center transition-opacity duration-500">
-        <div class="space-y-6 text-center max-w-xs w-full px-4">
-            <div class="flex items-center justify-center">
-                <span class="text-orangeAccent text-5xl font-extrabold animate-spin-slow">✦</span>
-            </div>
-            <div class="space-y-2">
-                <h3 class="font-syne font-extrabold text-xl text-white tracking-widest uppercase">anshu.dev</h3>
-                <p class="text-[10px] text-slate-500 font-mono tracking-wide">COMPILING WORKSPACE ENVIRONMENT</p>
-            </div>
-            <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
-                <div class="h-full bg-orangeAccent animate-progress-grow rounded-full" style="background-color: var(--accent-color, #FF4F18);"></div>
-            </div>
-        </div>
+<div id="ld"><div class="row"><span>anshu.cq</span><span>Portfolio 2026</span></div><div class="big"><span id="ln">0</span><small>%</small></div><i class="bar" id="lb"></i></div>
+<div id="prog"></div><div id="cur"></div>
+<div id="fp"><svg viewBox="0 0 120 70"></svg></div>
+
+<header class="nav" id="nav"><div class="wide">
+  <a class="logo" href="#home">anshu<span>.cq</span></a>
+  <div class="nr">
+    <button class="ib" id="th" aria-label="Toggle theme"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1.5 12h2M20.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg></button>
+    <button class="menu" id="mn" aria-expanded="false"><span id="mt">Menu</span><i></i></button>
+  </div>
+</div></header>
+
+<nav class="mo" id="mo" aria-label="Menu"><div class="wide">
+  <a class="l" href="#work"><span>01</span>Work</a><a class="l" href="#about"><span>02</span>About</a><a class="l" href="#skills"><span>03</span>Skills</a><a class="l" href="#services"><span>04</span>Services</a><a class="l" href="#contact"><span>05</span>Contact</a>
+  <div class="ft mono"><a href="https://instagram.com/anshu.cq" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/@Vitcoore" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/Vitcoore" target="_blank" rel="noopener">X</a><a href="mailto:vitcoore@gmail.com">Email</a></div>
+</div></nav>
+
+<main>
+<section class="hero" id="home" style="padding-bottom:34px">
+  <div class="glow"></div><div class="glow g2"></div>
+  <div class="wide">
+    <div class="meta mono fade"><span class="tag"><i class="dot"></i>Available for new projects</span><span>Based in India · <b id="clk" style="color:var(--text);font-weight:500">--:--</b> IST</span></div>
+    <div class="stage">
+      <div class="pic"><img id="pimg" src="data:image/jpeg;base64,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" alt="Anshu Rajhans"></div>
+      <h1 class="big"><span class="ln"><span style="--d:0s">Anshu</span></span><span class="ln"><span style="--d:.12s">Rajhans<i class="sup">®</i></span></span></h1>
     </div>
-
-    <!-- HEADER / NAVIGATION -->
-    <header class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800">
-        <div class="flex items-center gap-2">
-            <span class="text-orangeAccent font-syne font-extrabold text-xl sm:text-2xl tracking-tight" style="color: var(--accent-color, #FF4F18);">✦ anshu.dev</span>
-        </div>
-        
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
-            <a href="#projects" class="hover:text-orangeAccent" style="--hover-color: var(--accent-color, #FF4F18);">Projects</a>
-            <a href="#expertise" class="hover:text-orangeAccent">Expertise</a>
-            <a href="#about" class="hover:text-orangeAccent">About</a>
-            <a href="#footer" class="hover:text-orangeAccent">Contact</a>
-        </nav>
-
-        <div class="flex items-center gap-3 sm:gap-4">
-            <!-- Settings trigger button -->
-            <button onclick="openSettingsPage()" class="p-2 sm:p-2.5 rounded-full border border-neutral-300 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900/50 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-300 transition-all animate-none" title="Workspace Settings">
-                <i data-lucide="settings" class="w-4.5 h-4.5 sm:w-5 sm:h-5"></i>
-            </button>
-
-            <!-- LIQUID GLASS / WATER DROP THEME SWITCHER -->
-            <div id="dual-theme-switch" class="relative flex w-24 sm:w-32 h-9 sm:h-11 rounded-full overflow-hidden cursor-pointer select-none border border-neutral-300 dark:border-neutral-800 bg-neutral-200/50 dark:bg-neutral-900/50 p-1 shadow-inner" title="Toggle Theme">
-                <div id="switch-sun" class="w-1/2 h-full flex items-center justify-center z-10">
-                    <svg class="w-4 sm:w-5 h-4 sm:h-5 text-amber-500 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
-                    </svg>
-                </div>
-                <div id="switch-moon" class="w-1/2 h-full flex items-center justify-center z-10">
-                    <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4 text-neutral-400 dark:text-neutral-300 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-                    </svg>
-                </div>
-                <!-- Dynamic Glass Droplet Indicator -->
-                <div id="switch-indicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-[35%_65%_55%_45%_/_45%_40%_60%_55%] bg-white/30 dark:bg-white/10 backdrop-blur-md border border-white/50 dark:border-white/20 shadow-[inset_0_4px_6px_rgba(255,255,255,0.4),_inset_0_-2px_4px_rgba(0,0,0,0.05),_0_8px_16px_rgba(0,0,0,0.15)] transition-all duration-500 ease-in-out pointer-events-none"></div>
-            </div>
-        </div>
-    </header>
-
-    <!-- HERO SECTION -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            
-            <!-- Left Text Content -->
-            <div class="lg:col-span-7 space-y-6 sm:space-y-8">
-                <div class="text-xs tracking-widest text-neutral-500 dark:text-neutral-400 uppercase font-mono">Full Stack Software Engineer</div>
-                
-                <h1 class="font-syne font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-tight tracking-tight">
-                    I write impactful digital <span class="text-orangeAccent" style="color: var(--accent-color, #FF4F18);">solutions</span>
-                </h1>
-
-                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 pt-2">
-                    <div class="flex items-center -space-x-3">
-                        <div class="w-10 h-10 rounded-full border-2 border-stone-50 dark:border-darkBg bg-neutral-300 dark:bg-neutral-700 flex items-center justify-center font-bold text-xs text-neutral-800 dark:text-neutral-200">
-                            AR
-                        </div>
-                        <button onclick="handleMailContact()" class="w-10 h-10 rounded-full bg-orangeAccent text-white flex items-center justify-center hover:scale-105 transition-transform" style="background-color: var(--accent-color, #FF4F18);" title="Contact Anshu">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path></svg>
-                        </button>
-                    </div>
-                    <p class="max-w-sm text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                        Anshu Rajhans is a developer building web products, turning complex requirements into production-grade systems, clean databases, and intuitive interfaces.
-                    </p>
-                </div>
-
-                <div class="pt-6 sm:pt-8 border-t border-neutral-200 dark:border-neutral-800 flex gap-10 sm:gap-12">
-                    <div>
-                        <div class="font-syne font-extrabold text-3xl sm:text-4xl text-orangeAccent" style="color: var(--accent-color, #FF4F18);">50+</div>
-                        <div class="text-xs uppercase tracking-wider text-neutral-500 mt-1">Projects Launched</div>
-                    </div>
-                    <div>
-                        <div class="font-syne font-extrabold text-3xl sm:text-4xl text-orangeAccent" style="color: var(--accent-color, #FF4F18);">5+</div>
-                        <div class="text-xs uppercase tracking-wider text-neutral-500 mt-1">Years Experience</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Dynamic Code Preview Graphic -->
-            <div class="lg:col-span-5 relative flex justify-center w-full">
-                <div class="relative w-full max-w-sm sm:max-w-md aspect-[4/5] rounded-3xl sm:rounded-[3rem] overflow-hidden group shadow-2xl bg-neutral-900 border border-neutral-800 p-4 sm:p-6">
-                    
-                    <!-- Code IDE view -->
-                    <div class="absolute inset-0 p-6 sm:p-8 font-mono text-[10px] sm:text-[11px] leading-relaxed text-neutral-400 select-none overflow-hidden">
-                        <div class="flex items-center gap-2 mb-4 sm:mb-6 border-b border-neutral-800 pb-3">
-                            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
-                            <span class="ml-2 text-[9px] sm:text-[10px] text-neutral-500">anshu-portfolio.ts</span>
-                        </div>
-                        <span class="text-amber-500">const</span> developer = {<br>
-                        &nbsp;&nbsp;name: <span class="text-emerald-400">"Anshu"</span>,<br>
-                        &nbsp;&nbsp;role: <span class="text-emerald-400">"Architect"</span>,<br>
-                        &nbsp;&nbsp;stack: [<span class="text-emerald-400">"TS"</span>, <span class="text-emerald-400">"Next"</span>, <span class="text-emerald-400">"Node"</span>, <span class="text-emerald-400">"AWS"</span>],<br>
-                        &nbsp;&nbsp;passion: <span class="text-purple-400">() =></span> <span class="text-blue-400">cleanCode</span> && <span class="text-blue-400">performance</span><br>
-                        };<br><br>
-                        <span class="text-neutral-600">// Compiled system profiles...</span><br>
-                        <span class="text-orangeAccent font-bold" style="color: var(--accent-color, #FF4F18);">export default</span> developer;<br>
-                        <div class="mt-4 sm:mt-8 text-neutral-700">
-                            [System info] Server online.<br>
-                            Waiting for handshake...
-                        </div>
-                    </div>
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent pointer-events-none"></div>
-                    
-                    <!-- Floating Badge -->
-                    <button onclick="handleMailContact()" class="absolute bottom-6 sm:bottom-8 right-6 sm:right-8 bg-orangeAccent hover:bg-orangeAccent/95 text-white rounded-full py-3.5 sm:py-4 px-5 sm:px-6 flex items-center gap-2.5 shadow-lg transform hover:-translate-y-1 transition-all text-xs sm:text-sm" style="background-color: var(--accent-color, #FF4F18);">
-                        <span class="font-syne font-bold tracking-wider uppercase">Hire Developer</span>
-                        <span class="text-base sm:text-lg animate-spin-slow">✦</span>
-                    </button>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- BIO SECTION -->
-    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-12">
-        <div class="bg-neutral-900 text-white rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-10 md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center border border-neutral-800">
-            <div class="lg:col-span-8">
-                <p class="font-syne text-xl sm:text-2xl md:text-4xl leading-relaxed font-bold text-neutral-300">
-                    I build robust systems for businesses. Both user interfaces and databases are mapped out to <span class="text-orangeAccent" style="color: var(--accent-color, #FF4F18);">deliver performance based on what users need and expect</span>, keeping security and code maintenance central.
-                </p>
-            </div>
-            <div class="lg:col-span-4 lg:border-l lg:border-neutral-800 lg:pl-12 flex flex-col justify-between h-full py-2">
-                <span class="text-orangeAccent text-3xl sm:text-4xl mb-4 sm:mb-6" style="color: var(--accent-color, #FF4F18);">✦</span>
-                <div>
-                    <h3 class="font-syne font-extrabold text-xl sm:text-2xl tracking-tight">Anshu Rajhans</h3>
-                    <p class="text-xs uppercase tracking-widest text-neutral-500 mt-1 sm:mt-2">Web & Cloud Engineer</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-neutral-200 dark:border-neutral-800 pb-6 mb-8 sm:mb-12 gap-4">
-            <div>
-                <span class="text-orangeAccent font-syne font-bold text-2xl" style="color: var(--accent-color, #FF4F18);">Projects</span>
-                <span class="text-neutral-400 dark:text-neutral-500 mx-2">/</span>
-                <span class="text-neutral-500 text-sm">Active Subdomains Index</span>
-            </div>
-            <button onclick="triggerViewAll()" class="text-xs uppercase tracking-widest font-bold border border-neutral-300 dark:border-neutral-700 rounded-full px-5 py-2 hover:bg-orangeAccent hover:border-orangeAccent hover:text-white transition-all w-full sm:w-auto" style="--hover-bg: var(--accent-color, #FF4F18);">
-                View Github
-            </button>
-        </div>
-
-        <!-- Dynamic Projects Grid -->
-        <div id="projects-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            <!-- Rendered Dynamically via JavaScript -->
-        </div>
-    </section>
-
-    <!-- EXPERTISE SECTION -->
-    <section id="expertise" class="max-w-7xl mx-auto px-6 py-16">
-        <div class="flex justify-between items-end border-b border-neutral-200 dark:border-neutral-800 pb-6 mb-10 sm:mb-12 gap-2">
-            <div>
-                <span class="text-orangeAccent font-syne font-bold text-2xl" style="color: var(--accent-color, #FF4F18);">Expertise</span>
-                <span class="text-neutral-400 dark:text-neutral-500 mx-2">/</span>
-                <span class="text-neutral-500 text-sm">Tech Stack & capabilities</span>
-            </div>
-            <span class="text-xs uppercase tracking-widest text-neutral-400 font-mono">ANSHU / DEV 2026</span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            <!-- Left Dynamic Display Element (Warping mockup layout container) -->
-            <div class="lg:col-span-5 flex justify-center w-full">
-                <div id="service-mockup-container" class="relative w-full max-w-xs aspect-[3/4] sm:h-[420px] sm:w-80 rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-gradient-to-tr from-orangeAccent to-amber-500 flex items-center justify-center shadow-2xl transition-all duration-500" style="background-image: linear-gradient(135deg, var(--accent-color, #FF4F18) 0%, #FFA07A 100%);">
-                    <div id="service-mockup-item" class="w-48 sm:w-52 h-72 sm:h-80 rounded-2xl sm:rounded-3xl bg-neutral-950/40 backdrop-blur-md border border-white/20 shadow-xl flex flex-col justify-between p-6 sm:p-8 text-white transition-all duration-500 transform rotate-3 hover:rotate-0">
-                        <div class="flex justify-between w-full items-start">
-                            <span id="service-mockup-number" class="text-5xl sm:text-6xl font-syne font-black tracking-tight leading-none">01</span>
-                            <span class="text-lg sm:text-xl animate-spin-slow">✦</span>
-                        </div>
-                        <div class="w-full">
-                            <p class="text-[10px] sm:text-xs tracking-wider uppercase text-white/60 mb-1">Architecture focus</p>
-                            <h5 id="service-mockup-text" class="text-base sm:text-lg font-syne font-extrabold tracking-tight uppercase leading-snug">Frontend</h5>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right interactive hover lists (Fewer padding on mobile elements) -->
-            <div class="lg:col-span-7 space-y-2 sm:space-y-4">
-                
-                <div class="service-item group py-4 sm:py-6 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between cursor-pointer" data-num="01">
-                    <div class="flex items-center gap-4 sm:gap-6">
-                        <span class="font-mono text-xs sm:text-sm text-neutral-400 group-hover:text-orangeAccent transition-colors">01</span>
-                        <h3 class="font-syne font-bold text-xl sm:text-2xl md:text-4xl text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors">Frontend Architectures</h3>
-                    </div>
-                    <span class="text-orangeAccent opacity-0 group-hover:opacity-100 transition-opacity text-xl sm:text-2xl animate-none" style="color: var(--accent-color, #FF4F18);">➔</span>
-                </div>
-
-                <div class="service-item group py-4 sm:py-6 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between cursor-pointer" data-num="02">
-                    <div class="flex items-center gap-4 sm:gap-6">
-                        <span class="font-mono text-xs sm:text-sm text-neutral-400 group-hover:text-orangeAccent transition-colors">02</span>
-                        <h3 class="font-syne font-bold text-xl sm:text-2xl md:text-4xl text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors">Robust Backend Systems</h3>
-                    </div>
-                    <span class="text-orangeAccent opacity-0 group-hover:opacity-100 transition-opacity text-xl sm:text-2xl animate-none" style="color: var(--accent-color, #FF4F18);">➔</span>
-                </div>
-
-                <div class="service-item group py-4 sm:py-6 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between cursor-pointer" data-num="03">
-                    <div class="flex items-center gap-4 sm:gap-6">
-                        <span class="font-mono text-xs sm:text-sm text-neutral-400 group-hover:text-orangeAccent transition-colors">03</span>
-                        <h3 class="font-syne font-bold text-xl sm:text-2xl md:text-4xl text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors">Cross-Platform Development</h3>
-                    </div>
-                    <span class="text-orangeAccent opacity-0 group-hover:opacity-100 transition-opacity text-xl sm:text-2xl animate-none" style="color: var(--accent-color, #FF4F18);">➔</span>
-                </div>
-
-                <div class="service-item group py-4 sm:py-6 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between cursor-pointer" data-num="04">
-                    <div class="flex items-center gap-4 sm:gap-6">
-                        <span class="font-mono text-xs sm:text-sm text-neutral-400 group-hover:text-orangeAccent transition-colors">04</span>
-                        <h3 class="font-syne font-bold text-xl sm:text-2xl md:text-4xl text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors">DevOps &amp; Database Design</h3>
-                    </div>
-                    <span class="text-orangeAccent opacity-0 group-hover:opacity-100 transition-opacity text-xl sm:text-2xl animate-none" style="color: var(--accent-color, #FF4F18);">➔</span>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- TECH STACK SECTION -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-neutral-200 dark:border-neutral-800">
-        <div class="flex justify-between items-end pb-8 mb-8">
-            <div>
-                <span class="text-orangeAccent font-syne font-bold text-base sm:text-lg" style="color: var(--accent-color, #FF4F18);">Stack</span>
-                <span class="text-neutral-400 mx-2">/</span>
-                <span class="text-neutral-500 text-xs uppercase tracking-wider font-mono">Technologies commonly deployed</span>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-y-8 gap-x-6 text-center text-lg sm:text-xl font-syne font-extrabold tracking-tighter opacity-60 dark:opacity-40">
-            <span class="hover:text-orangeAccent hover:opacity-100 transition-all cursor-pointer">React</span>
-            <span class="hover:text-orangeAccent hover:opacity-100 transition-all cursor-pointer">Next.js</span>
-            <span class="hover:text-orangeAccent hover:opacity-100 transition-all cursor-pointer">Node.js</span>
-            <span class="hover:text-orangeAccent hover:opacity-100 transition-all cursor-pointer">TypeScript</span>
-            <span class="hover:text-orangeAccent hover:opacity-100 transition-all cursor-pointer">PostgreSQL</span>
-            <span class="hover:text-orangeAccent hover:opacity-100 transition-all cursor-pointer">AWS Cloud</span>
-            <span class="hover:text-orangeAccent hover:opacity-100 transition-all cursor-pointer">Docker</span>
-            <span class="hover:text-orangeAccent hover:opacity-100 transition-all cursor-pointer">LangChain</span>
-            <span class="hover:text-orangeAccent hover:opacity-100 transition-all cursor-pointer">GraphQL</span>
-            <span class="hover:text-orangeAccent hover:opacity-100 transition-all cursor-pointer">Redis</span>
-        </div>
-    </section>
-
-    <!-- FOOTER / CALL TO ACTION -->
-    <footer id="footer" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-24">
-        <div class="bg-neutral-900 text-white rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-10 md:p-16 space-y-12 sm:space-y-16 border border-neutral-800">
-            
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 sm:gap-8">
-                <h2 class="font-syne font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight leading-none">
-                    Ready to build<br>your next product?
-                </h2>
-                
-                <button onclick="handleMailContact()" class="bg-orangeAccent hover:bg-orangeAccent/95 text-white rounded-full py-4 sm:py-5 px-6 sm:px-8 flex items-center gap-3 sm:gap-4 text-xs sm:text-sm font-syne font-bold tracking-wider uppercase shadow-xl transform hover:-translate-y-1 transition-all" style="background-color: var(--accent-color, #FF4F18);">
-                    <span>Contact Anshu</span>
-                    <span class="text-base sm:text-lg animate-spin-slow">✦</span>
-                </button>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 pt-8 sm:pt-12 border-t border-neutral-800 text-sm">
-                
-                <div class="space-y-3">
-                    <h5 class="text-neutral-500 font-bold tracking-widest text-xs uppercase font-mono">Navigation</h5>
-                    <div class="grid grid-cols-2 gap-2 text-neutral-300">
-                        <a href="#projects" class="hover:text-orangeAccent">Projects</a>
-                        <a href="#about" class="hover:text-orangeAccent">About</a>
-                        <a href="#expertise" class="hover:text-orangeAccent">Expertise</a>
-                        <a href="https://github.com" target="_blank" class="hover:text-orangeAccent">Github</a>
-                    </div>
-                </div>
-
-                <div class="space-y-3">
-                    <h5 class="text-neutral-500 font-bold tracking-widest text-xs uppercase font-mono">Get in Touch</h5>
-                    <div class="text-neutral-300 space-y-1">
-                        <p class="hover:text-orangeAccent cursor-pointer truncate">vitcoore@gmail.com</p>
-                        <p class="hover:text-orangeAccent cursor-pointer truncate">vipwebff@gmail.com</p>
-                    </div>
-                </div>
-
-                <div class="space-y-3">
-                    <h5 class="text-neutral-500 font-bold tracking-widest text-xs uppercase font-mono">Location</h5>
-                    <div class="text-neutral-300">
-                        <p>Available for Full-time</p>
-                        <p>and Contract engagements globally</p>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8 text-xs text-neutral-500 font-mono">
-            <div class="flex gap-4 sm:gap-6">
-                <span class="hover:text-orangeAccent cursor-pointer" onclick="openPolicy('Privacy Policy')">Privacy Policy</span>
-                <span class="hover:text-orangeAccent cursor-pointer" onclick="openPolicy('Terms of Service')">Terms of Service</span>
-            </div>
-            <span>© Anshu Rajhans 2026. Code curated with care.</span>
-        </div>
-    </footer>
-
-    <!-- DEDICATED SETTINGS OVERLAY PANEL (SPA Mode) -->
-    <div id="settings-page" class="fixed inset-y-0 right-0 z-50 w-full sm:max-w-md bg-stone-50 dark:bg-neutral-900 border-l border-neutral-200 dark:border-neutral-800 shadow-2xl translate-x-full transition-transform duration-500 ease-in-out overflow-y-auto p-4 sm:p-8 flex flex-col justify-between font-sans">
-        <div class="space-y-6 sm:space-y-8">
-            
-            <!-- Settings Header -->
-            <div class="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-4">
-                <div class="flex items-center gap-3">
-                    <button onclick="closeSettingsPage()" class="p-2 rounded-xl bg-neutral-200/50 dark:bg-neutral-800/50 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 transition-all animate-none">
-                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                    </button>
-                    <div>
-                        <h3 class="font-syne font-extrabold text-sm sm:text-base text-neutral-950 dark:text-white uppercase tracking-tight">Configuration Matrix</h3>
-                        <p class="text-[10px] sm:text-xs text-neutral-500">Fine-tune system variables, acoustics, and scale layouts.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Settings Content Panels -->
-            <div class="space-y-4 sm:space-y-6">
-                
-                <!-- Native App Installation Card -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-cardDark border border-neutral-200 dark:border-neutral-800/50 space-y-3">
-                    <div class="flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
-                        <i data-lucide="smartphone" class="w-4.5 h-4.5 text-orangeAccent" style="color: var(--accent-color, #FF4F18);"></i>
-                        <span class="font-syne font-bold text-xs sm:text-sm uppercase tracking-wider">Application Deployment</span>
-                    </div>
-                    <p class="text-[10px] sm:text-xs text-neutral-500">Install this portfolio natively on your device desktop or homescreen for complete offline support.</p>
-                    <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="w-full py-2.5 bg-neutral-950 dark:bg-neutral-100 hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-neutral-950 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
-                        <i data-lucide="download" class="w-4 h-4"></i>
-                        <span>Install Application</span>
-                    </button>
-                </div>
-
-                <!-- Font Customization System -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-cardDark border border-neutral-200 dark:border-neutral-800/50 space-y-4">
-                    <div class="flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
-                        <i data-lucide="type" class="w-4.5 h-4.5"></i>
-                        <span class="font-syne font-bold text-xs sm:text-sm uppercase tracking-wider">Font Customization Engine</span>
-                    </div>
-                    <div class="space-y-3">
-                        <label class="block text-[10px] font-bold text-neutral-400 uppercase tracking-wide">Select Font Family</label>
-                        <div class="grid grid-cols-1 xs:grid-cols-2 gap-1.5 sm:gap-2">
-                            <button onclick="applySystemFont('Inter')" id="font-btn-Inter" class="p-2 text-left rounded-lg border text-[11px] font-semibold truncate" style="font-family: 'Inter';">Inter Default</button>
-                            <button onclick="applySystemFont('Syne')" id="font-btn-Syne" class="p-2 text-left rounded-lg border text-[11px] font-semibold truncate" style="font-family: 'Syne';">Syne Display</button>
-                            <button onclick="applySystemFont('Sora')" id="font-btn-Sora" class="p-2 text-left rounded-lg border text-[11px] font-semibold truncate" style="font-family: 'Sora';">Sora Tech</button>
-                            <button onclick="applySystemFont('Outfit')" id="font-btn-Outfit" class="p-2 text-left rounded-lg border text-[11px] font-semibold truncate" style="font-family: 'Outfit';">Outfit Clean</button>
-                            <button onclick="applySystemFont('Space Grotesk')" id="font-btn-Space-Grotesk" class="p-2 text-left rounded-lg border text-[11px] font-semibold truncate" style="font-family: 'Space Grotesk';">Space Grotesk</button>
-                            <button onclick="applySystemFont('Plus Jakarta Sans')" id="font-btn-Plus-Jakarta-Sans" class="p-2 text-left rounded-lg border text-[11px] font-semibold truncate" style="font-family: 'Plus Jakarta Sans';">Plus Jakarta</button>
-                            <button onclick="applySystemFont('DM Sans')" id="font-btn-DM-Sans" class="p-2 text-left rounded-lg border text-[11px] font-semibold truncate" style="font-family: 'DM Sans';">DM Sans</button>
-                            <button onclick="applySystemFont('Work Sans')" id="font-btn-Work-Sans" class="p-2 text-left rounded-lg border text-[11px] font-semibold truncate" style="font-family: 'Work Sans';">Work Sans</button>
-                            <button onclick="applySystemFont('Playfair Display')" id="font-btn-Playfair-Display" class="p-2 text-left rounded-lg border text-[11px] font-semibold truncate" style="font-family: 'Playfair Display';">Playfair Serif</button>
-                            <button onclick="applySystemFont('JetBrains Mono')" id="font-btn-JetBrains-Mono" class="p-2 text-left rounded-lg border text-[11px] font-semibold truncate" style="font-family: 'JetBrains Mono';">JetBrains Mono</button>
-                        </div>
-                    </div>
-
-                    <!-- Size Sizer scale buttons -->
-                    <div class="space-y-2 pt-1">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="font-bold text-neutral-400 uppercase tracking-wide">Adjust Viewport Scale</span>
-                            <span id="font-scale-val" class="font-mono text-neutral-500 font-bold">Normal (100%)</span>
-                        </div>
-                        <div class="grid grid-cols-4 gap-1 sm:gap-2">
-                            <button onclick="applyFontScale('small')" id="scale-btn-small" class="p-2 text-[10px] font-bold border rounded-lg transition-all">Small</button>
-                            <button onclick="applyFontScale('normal')" id="scale-btn-normal" class="p-2 text-[10px] font-bold border rounded-lg transition-all">Normal</button>
-                            <button onclick="applyFontScale('large')" id="scale-btn-large" class="p-2 text-[10px] font-bold border rounded-lg transition-all">Large</button>
-                            <button onclick="applyFontScale('extra')" id="scale-btn-extra" class="p-2 text-[10px] font-bold border rounded-lg transition-all">Extra</button>
-                        </div>
-                    </div>
-
-                    <div class="pt-1">
-                        <button onclick="simulateFontInstallation()" class="w-full py-2.5 bg-neutral-100 dark:bg-neutral-800/80 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-xl text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 border border-neutral-200 dark:border-neutral-700 transition-all">
-                            <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
-                            <span>Compile Workspace Typography</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Acoustic Audio Systems Config -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-cardDark border border-neutral-200 dark:border-neutral-800/50 space-y-4">
-                    <div class="flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
-                        <i data-lucide="volume-2" class="w-4.5 h-4.5"></i>
-                        <span class="font-syne font-bold text-xs sm:text-sm uppercase tracking-wider">Acoustic Audio System</span>
-                    </div>
-                    <div class="space-y-3">
-                        <label class="block text-[10px] font-bold text-neutral-400 uppercase tracking-wide">Synthesizer Profile Preset</label>
-                        <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
-                            <button onclick="updateSoundConfig('mech')" id="cfg-sound-mech" class="p-2 text-[10px] font-bold border rounded-lg">Mech Switch</button>
-                            <button onclick="updateSoundConfig('arcade')" id="cfg-sound-arcade" class="p-2 text-[10px] font-bold border rounded-lg">Arcade Synth</button>
-                            <button onclick="updateSoundConfig('soft')" id="cfg-sound-soft" class="p-2 text-[10px] font-bold border rounded-lg">Elegant Tone</button>
-                            <button onclick="updateSoundConfig('none')" id="cfg-sound-none" class="p-2 text-[10px] font-bold border rounded-lg">None / Mute</button>
-                        </div>
-                    </div>
-                    <div class="space-y-2 pt-1">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="font-bold text-neutral-400 uppercase tracking-wide">Master Volume</span>
-                            <span id="volume-val" class="font-mono text-neutral-500 font-bold">50%</span>
-                        </div>
-                        <input id="volume-slider" type="range" min="0" max="100" value="50" oninput="updateVolume(this.value)" class="w-full h-1 bg-neutral-200 dark:bg-neutral-800 rounded-lg appearance-none cursor-pointer accent-orangeAccent" style="accent-color: var(--accent-color, #FF4F18);">
-                    </div>
-                </div>
-
-                <!-- Color Palette Config -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-cardDark border border-neutral-200 dark:border-neutral-800/50 space-y-4">
-                    <div class="flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
-                        <i data-lucide="palette" class="w-4.5 h-4.5"></i>
-                        <span class="font-syne font-bold text-xs sm:text-sm uppercase tracking-wider">Visual Interface Accents</span>
-                    </div>
-                    <div class="space-y-3">
-                        <label class="block text-[10px] font-bold text-neutral-400 uppercase tracking-wide">System Accent Preset</label>
-                        <div class="flex items-center gap-3">
-                            <button onclick="applyAccentColor('#FF4F18')" class="accent-selector-btn w-8 h-8 rounded-full bg-[#FF4F18] border-2 border-white dark:border-neutral-900 transition-all" data-color="#FF4F18"></button>
-                            <button onclick="applyAccentColor('#1CB0F6')" class="accent-selector-btn w-8 h-8 rounded-full bg-[#1CB0F6] border-2 border-white dark:border-neutral-900 transition-all" data-color="#1CB0F6"></button>
-                            <button onclick="applyAccentColor('#58CC02')" class="accent-selector-btn w-8 h-8 rounded-full bg-[#58CC02] border-2 border-white dark:border-neutral-900 transition-all" data-color="#58CC02"></button>
-                            <button onclick="applyAccentColor('#EF4444')" class="accent-selector-btn w-8 h-8 rounded-full bg-[#EF4444] border-2 border-white dark:border-neutral-900 transition-all" data-color="#EF4444"></button>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Settings Save Button -->
-        <div class="pt-4 sm:pt-6 border-t border-neutral-200 dark:border-neutral-800 mt-4">
-            <button onclick="closeSettingsPage()" class="w-full py-3 bg-neutral-950 dark:bg-neutral-100 hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-neutral-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-all">
-                Save & Apply Config
-            </button>
-        </div>
+    <div class="hb fade">
+      <div><p class="role">I'm a <span class="ty" id="ty"></span><i class="cur"></i></p><p class="d">Solo frontend developer and creator crafting premium single-file web apps, PWAs and playful interactive experiences.</p>
+      <div class="cta"><a class="btn" href="#work" data-m>View my work <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="#contact" data-m>Let's talk</a></div></div>
+      <div class="scroll mono"><i></i>Scroll</div>
     </div>
+  </div>
+</section>
 
-    <!-- Dynamic Styles Injection Block -->
-    <style id="dynamic-accent-style"></style>
+<div class="mq" aria-hidden="true"><div class="mt" id="mt2"></div></div>
 
-    <!-- INTERACTIVE SCRIPTS -->
-    <script>
-        // System Subdomain projects configured with static viewport media heights to preserve grid alignment
-        const projectsList = [
-            {
-                id: "its",
-                title: "its.vitcoore.xyz",
-                desc: "Official JAC board study syllabus guides and vocational IT-ITeS documentation notes.",
-                tech: "Study Portal",
-                url: "https://its.vitcoore.xyz",
-                previewSvg: `
-                    <svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-24 sm:h-24 opacity-80 group-hover:opacity-100 transition-all duration-300">
-                        <rect x="15" y="15" width="70" height="70" rx="12" class="fill-neutral-100/40 dark:fill-neutral-800/40 stroke-neutral-300 dark:stroke-neutral-700" stroke-width="2"/>
-                        <line x1="30" y1="35" x2="70" y2="35" class="stroke-[#FF4F18]" style="stroke: var(--accent-color, #FF4F18);" stroke-width="4" stroke-linecap="round"/>
-                        <line x1="30" y1="50" x2="60" y2="50" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="30" y1="65" x2="50" y2="65" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="3" stroke-linecap="round"/>
-                    </svg>
-                `
-            },
-            {
-                id: "anshu4u",
-                title: "anshu4u.vitcoore.xyz",
-                desc: "Interactive 3D laboratory exploring custom browser render layouts.",
-                tech: "WebGL Sandbox",
-                url: "https://anshu4u.vitcoore.xyz",
-                previewSvg: `
-                    <svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-24 sm:h-24 opacity-80 group-hover:opacity-100 transition-all duration-300">
-                        <path d="M50 18 L82 34 L82 66 L50 82 L18 66 L18 34 Z" class="fill-none stroke-[#FF4F18]" style="stroke: var(--accent-color, #FF4F18);" stroke-width="2" stroke-linejoin="round"/>
-                        <circle cx="50" cy="50" r="14" class="fill-[#FF4F18]/10 stroke-[#FF4F18]" style="fill: var(--accent-color-alpha, rgba(255,79,24,0.1)); stroke: var(--accent-color, #FF4F18);" stroke-width="2"/>
-                    </svg>
-                `
-            },
-            {
-                id: "gr",
-                title: "gr.vitcoore.xyz",
-                desc: "Offline client productivity management tool integrated with clean caches.",
-                tech: "PWA Utility",
-                url: "https://gr.vitcoore.xyz",
-                previewSvg: `
-                    <svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-24 sm:h-24 opacity-80 group-hover:opacity-100 transition-all duration-300">
-                        <rect x="25" y="20" width="50" height="60" rx="8" class="fill-none stroke-neutral-400 dark:stroke-neutral-600" stroke-width="3"/>
-                        <circle cx="38" cy="35" r="4.5" class="fill-[#FF4F18]" style="fill: var(--accent-color, #FF4F18);"/>
-                        <line x1="48" y1="35" x2="68" y2="35" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="3.5" stroke-linecap="round"/>
-                        <circle cx="38" cy="55" r="4.5" class="fill-[#FF4F18]" style="fill: var(--accent-color, #FF4F18);"/>
-                        <line x1="48" y1="55" x2="68" y2="55" class="stroke-neutral-400 dark:stroke-neutral-500" stroke-width="3.5" stroke-linecap="round"/>
-                    </svg>
-                `
-            },
-            {
-                id: "vipweb",
-                title: "vipweb.vitcoore.xyz",
-                desc: "Modular web library sandbox running 15+ interactive browser games.",
-                tech: "Arcade Engine",
-                url: "https://vipweb.vitcoore.xyz",
-                previewSvg: `
-                    <svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-24 sm:h-24 opacity-80 group-hover:opacity-100 transition-all duration-300">
-                        <rect x="15" y="20" width="70" height="48" rx="8" class="fill-neutral-900/40 stroke-neutral-700" stroke-width="2"/>
-                        <circle cx="32" cy="44" r="5" class="fill-[#FF4F18]" style="fill: var(--accent-color, #FF4F18);"/>
-                        <circle cx="68" cy="44" r="5" class="fill-neutral-400"/>
-                        <rect x="44" y="38" width="12" height="12" rx="2" class="fill-none stroke-neutral-400" stroke-width="2"/>
-                    </svg>
-                `
-            },
-            {
-                id: "play",
-                title: "play.vitcoore.xyz",
-                desc: "Gateway access layer rendering canvas frames and emulator runs.",
-                tech: "Direct Play",
-                url: "https://play.vitcoore.xyz",
-                previewSvg: `
-                    <svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-24 sm:h-24 opacity-80 group-hover:opacity-100 transition-all duration-300">
-                        <path d="M20 40 C20 28, 40 28, 50 33 C60 28, 80 28, 80 40 C80 65, 70 75, 60 75 C50 75, 30 75, 20 40 Z" class="fill-none stroke-neutral-300 dark:stroke-neutral-700" stroke-width="3"/>
-                        <polygon points="45,45 60,52 45,59" class="fill-[#FF4F18]" style="fill: var(--accent-color, #FF4F18);"/>
-                    </svg>
-                `
-            },
-            {
-                id: "ai",
-                title: "ai.vitcoore.xyz",
-                desc: "Automated framework processing natural language vector nodes.",
-                tech: "Language Models",
-                url: "https://ai.vitcoore.xyz",
-                previewSvg: `
-                    <svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-24 sm:h-24 opacity-80 group-hover:opacity-100 transition-all duration-300">
-                        <circle cx="50" cy="22" r="7" class="fill-none stroke-[#FF4F18]" style="stroke: var(--accent-color, #FF4F18);" stroke-width="2"/>
-                        <circle cx="22" cy="50" r="7" class="fill-none stroke-[#FF4F18]" style="stroke: var(--accent-color, #FF4F18);" stroke-width="2"/>
-                        <circle cx="50" cy="78" r="7" class="fill-none stroke-[#FF4F18]" style="stroke: var(--accent-color, #FF4F18);" stroke-width="2"/>
-                        <circle cx="78" cy="50" r="7" class="fill-none stroke-[#FF4F18]" style="stroke: var(--accent-color, #FF4F18);" stroke-width="2"/>
-                        <line x1="50" y1="29" x2="50" y2="71" class="stroke-neutral-300 dark:stroke-neutral-700" stroke-width="2"/>
-                        <line x1="29" y1="50" x2="71" y2="50" class="stroke-neutral-300 dark:stroke-neutral-700" stroke-width="2"/>
-                    </svg>
-                `
-            },
-            {
-                id: "lab",
-                title: "lab.vitcoore.xyz",
-                desc: "Design laboratory checking layouts and browser canvas performance.",
-                tech: "Experimental",
-                url: "https://lab.vitcoore.xyz",
-                previewSvg: `
-                    <svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-24 sm:h-24 opacity-80 group-hover:opacity-100 transition-all duration-300">
-                        <path d="M44 20 L56 20 L56 38 L76 74 C79 79, 75 85, 68 85 L32 85 C25 85, 21 79, 24 74 L44 38 Z" class="fill-none stroke-neutral-400 dark:stroke-neutral-600" stroke-width="3" stroke-linejoin="round"/>
-                        <path d="M30 75 C35 73, 40 77, 45 75 C50 73, 55 77, 60 75 C65 73, 70 75, 70 75 L67 82 L33 82 Z" class="fill-[#FF4F18]/10" style="fill: var(--accent-color-alpha, rgba(255,79,24,0.1));"/>
-                    </svg>
-                `
-            },
-            {
-                id: "status",
-                title: "status.vitcoore.xyz",
-                desc: "System uptime index parsing active servers and runtime telemetry logs.",
-                tech: "Monitor",
-                url: "https://status.vitcoore.xyz",
-                previewSvg: `
-                    <svg viewBox="0 0 100 100" class="w-20 h-20 sm:w-24 sm:h-24 opacity-80 group-hover:opacity-100 transition-all duration-300">
-                        <path d="M10 50 L30 50 L38 25 L46 75 L52 42 L58 58 L64 50 L90 50" class="fill-none stroke-[#FF4F18]" style="stroke: var(--accent-color, #FF4F18);" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                `
-            }
-        ];
+<section id="about"><div class="wide">
+  <div class="sh rv"><span class="mono">(01) About</span><span class="mono">Hand-coded. Zero frameworks.</span></div>
+  <p class="stmt" id="stmt">I'm Anshu, a solo frontend developer and creator from India. I turn ideas into premium web apps, PWAs and playful interactive experiences, hand-coded in a single file with zero frameworks and zero build steps. Fast to load, easy to host and made to feel unforgettable.</p>
+  <div class="stats rv"><div class="stat"><b data-to="0" id="s1">0</b><span class="mono">Projects shipped</span></div><div class="stat"><b data-to="0" id="s2">0</b><span class="mono">Skills &amp; tools</span></div><div class="stat"><b data-to="0">0<em>+</em></b><span class="mono">Frameworks needed</span></div></div>
+</div></section>
 
-        let theme = 'dark';
-        let deferredPrompt;
+<section id="work" style="padding-top:0"><div class="wide">
+  <div class="sh rv"><h2>Selected<br><em>work.</em></h2><span class="mono">(02) Hover or tap a project</span></div>
+  <div id="wl"></div>
+</div></section>
 
-        // Listen for standard installation trigger event
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            const installBtn = document.getElementById('pwa-install-btn');
-            if (installBtn) {
-                installBtn.classList.remove('opacity-50');
-                installBtn.disabled = false;
-            }
-        });
+<section id="skills" style="padding-top:0"><div class="wide">
+  <div class="sh rv"><h2>The <em>toolkit.</em></h2><span class="mono">(03) Skills</span></div>
+  <div class="bento">
+    <div class="tl t1 rv"><span class="mono">Languages</span><pre><span class="cm">// how I build</span>
+<span class="k">const</span> build = () =&gt; ({
+  stack: <span class="q">'HTML · CSS · JS'</span>,
+  frameworks: <span class="k">0</span>,
+  buildStep: <span class="k">false</span>,
+  result: <span class="q">'fast &amp; beautiful'</span>
+});<b></b></pre><h3>Hand-coded HTML, CSS and JavaScript.</h3></div>
+    <div class="tl t2 rv"><span class="mono">Interactive</span><div class="scene"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>Three.js, Canvas and SVG animation.</h3></div>
+    <div class="tl t3 rv"><span class="mono">Platforms</span><div class="zero" style="font-size:clamp(54px,6vw,90px)">PWA</div><h3>Installable, offline-ready.</h3></div>
+    <div class="tl t6 rv"><span class="mono">Game creator</span><svg class="g" viewBox="0 0 120 70"><rect class="pad" x="8" y="14" width="5" height="22" rx="2.500" fill="var(--ac)"/><rect x="107" y="24" width="5" height="22" rx="2.500" fill="var(--art2)"/><g class="pong"><circle class="pong2" cx="30" cy="16" r="4.500" fill="var(--text)"/></g></svg><h3>Playful by default.</h3></div>
+    <div class="tl t4 rv"><span class="mono">Frameworks</span><div class="zero">0</div><h3>No bloat, no build step.</h3></div>
+    <div class="tl t5 rv"><span class="mono">Full toolkit</span><div class="tags" id="tg"></div><h3>Fast, accessible, responsive and dark-mode ready.</h3></div>
+  </div>
+</div></section>
 
-        // Trigger native application installer modal
-        function triggerPwaInstall() {
-            if (!deferredPrompt) {
-                showToast("Application installation process is already complete or not supported in this client.");
-                return;
-            }
-            playSynthSound('click');
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then((choiceResult) => {
-                if (choiceResult.outcome === 'accepted') {
-                    showToast("Workspace installation initialized.");
-                } else {
-                    showToast("Installation prompt canceled.");
-                }
-                deferredPrompt = null;
-            });
-        }
+<section id="services" style="padding-top:0"><div class="wide">
+  <div class="sh rv"><h2>How I can<br><em>help.</em></h2><span class="mono">(04) Services</span></div>
+  <div id="sv"></div>
+  <div class="steps" id="stp"></div>
+</div></section>
 
-        window.addEventListener('appinstalled', () => {
-            showToast("Workspace successfully installed as standalone application.");
-            const installBtn = document.getElementById('pwa-install-btn');
-            if (installBtn) {
-                installBtn.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4"></i><span>Workspace Installed</span>';
-                installBtn.disabled = true;
-            }
-        });
+<section id="contact" class="ct"><div class="wide">
+  <span class="mono rv">(05) Contact</span>
+  <h2 class="rv">Let's build<br>something <em>unforgettable.</em></h2>
+  <a class="mail rv" id="ml" href="mailto:vitcoore@gmail.com">vitcoore@gmail.com</a>
+  <div class="cg rv">
+    <form id="cf" novalidate>
+      <input class="fld" id="fn" placeholder="Your name" autocomplete="name">
+      <input class="fld" id="fe" type="email" placeholder="Your email" autocomplete="email">
+      <textarea class="fld" id="fm" rows="5" placeholder="Tell me about your project"></textarea>
+      <button class="btn" type="submit" data-m>Send message <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <span class="mono" style="text-transform:none">Opens your email app with the message ready to send.</span>
+    </form>
+    <div class="soc"><a href="https://instagram.com/anshu.cq" target="_blank" rel="noopener">Instagram<small>@anshu.cq</small></a><a href="https://youtube.com/@Vitcoore" target="_blank" rel="noopener">YouTube<small>@Vitcoore</small></a><a href="https://x.com/Vitcoore" target="_blank" rel="noopener">X<small>@Vitcoore</small></a><a href="https://whatsapp.com/channel/0029Vb89dFP0bIdqy8x9aW23" target="_blank" rel="noopener">WhatsApp<small>Channel</small></a></div>
+  </div>
+</div></section>
+</main>
 
-        window.addEventListener('load', () => {
-            const splash = document.getElementById('splash-screen');
-            setTimeout(() => {
-                splash.classList.add('opacity-0');
-                setTimeout(() => splash.remove(), 500);
-            }, 1000);
-        });
+<footer><div class="wide"><div class="fn" aria-hidden="true">ANSHU.CQ</div><div class="fr mono"><span>© 2026 Anshu Rajhans</span><a href="#home">Back to top ↑</a></div></div></footer>
 
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('theme') || 'dark';
-            theme = savedTheme;
-            syncThemeProperties(savedTheme);
+<div class="scrim" id="md"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pt"><div id="mb"></div></div></div>
+<div id="tt" role="status"></div>
 
-            const savedAccent = localStorage.getItem('vitcore_accent') || '#FF4F18';
-            const savedVolume = localStorage.getItem('storm-volume') || '50';
-            const savedFont = localStorage.getItem('vitcore_font') || 'Inter';
-            const savedScale = localStorage.getItem('vitcore_scale') || 'normal';
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EMAIL='vitcoore@gmail.com',root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ARW='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-            applyAccentColor(savedAccent);
-            applySystemFont(savedFont);
-            applyFontScale(savedScale);
+/* data */
+const tiles=(()=>{let s='';for(let r=0;r<2;r++)for(let c=0;c<3;c++)s+=`<rect class="${r*3+c===4?'cc live':'b'}" x="${4+c*38}" y="${4+r*33}" width="36" height="31" rx="8"/>`;return s})();
+const rows=(()=>{let s='';[4,25,46].forEach((y,i)=>s+=`<rect class="a" x="6" y="${y}" width="108" height="18" rx="9"/><circle class="${i===1?'cc live':'b'}" cx="18" cy="${y+9}" r="5"/><rect class="b" x="30" y="${y+7}" width="${i===1?60:76}" height="4" rx="2"/>`);return s})();
+const ART={
+sim4u:'<rect class="a" x="34" y="2" width="52" height="66" rx="11"/><rect class="b" x="42" y="12" width="30" height="9" rx="4.500"/><rect class="b" x="42" y="25" width="22" height="9" rx="4.500"/><rect class="cc live" x="42" y="40" width="36" height="16" rx="6"/><text x="60" y="52" text-anchor="middle" class="w" font-size="9" font-weight="700" font-family="Inter,sans-serif">4829</text>',
+chai:'<path class="b" d="M32 26h46v18a16 16 0 01-16 16H48a16 16 0 01-16-16z"/><path class="s" d="M78 31h4a6 6 0 010 13h-5"/><path class="s live" d="M44 20c-5-4 4-7 0-12"/><path class="s live d1" d="M56 20c-5-4 4-7 0-12"/><path class="s live d2" d="M68 20c-5-4 4-7 0-12"/><rect class="a" x="26" y="62" width="58" height="5" rx="2.500"/>',
+mbu:rows,
+pen:'<rect class="a" x="34" y="3" width="52" height="64" rx="9"/><rect class="b" x="42" y="13" width="26" height="4" rx="2"/><rect class="b" x="42" y="22" width="36" height="4" rx="2"/><rect class="b" x="42" y="31" width="30" height="4" rx="2"/><circle class="cc live" cx="84" cy="54" r="12"/><path class="wl" d="M84 48v10M79.500 54l4.500 4.500 4.500-4.500"/>',
+hub:tiles};
+const PROJ=[
+{id:'sim4u',t:'Sim4U',cat:'Web App',long:'A clean web app where people get a virtual number and read incoming SMS and OTP codes in a live inbox. Redesigned with a focused, modern interface.',f:['Virtual number and SMS OTP inbox','Fast, distraction-free inbox layout','Responsive on phone and desktop','Redesigned visual direction'],stack:['HTML','CSS','JavaScript'],link:'https://sim4u.shop'},
+{id:'chai',t:'Kadak Chai',cat:'Animation',long:'A cinematic, fully animated trailer for a chai and coffee shop, built as one HTML file and starring my own avatar as the lead character.',f:['About 10 minutes of animated scenes','Starring a custom avatar','Pure HTML, CSS and JS animation','No video files, plays in the browser'],stack:['HTML','CSS','JavaScript','SVG']},
+{id:'mbu',t:'MBU Portal',cat:'Web App',long:'A fast notice page that lists students who need Aadhaar mandatory biometric updates, made for a local inter college so students can check their status instantly.',f:['Searchable student list','Telegram help desk button','Light and dark theme toggle','Skeleton loading list design'],stack:['HTML','CSS','JavaScript']},
+{id:'pen',t:'PEN Portal',cat:'Web App',long:'A self-service portal where class 11 and 12 students look up and download their APAAR PEN number. Data is prepared from the official Excel sheet and shipped as one lightweight page.',f:['Built from APAAR Excel data','Class 11 and 12 lookup','One-tap download','Telegram support channel'],stack:['HTML','CSS','JavaScript']},
+{id:'hub',t:'Link Hub',cat:'Web App',long:'My personal link-in-bio page. Square cards with animated SVG previews, an SVG skeleton loader and six full detail pages for privacy, cookies and more.',f:['Square cards with live SVG previews','SVG skeleton loading screen','Working cookie preferences and report form','Dark mode'],stack:['HTML','CSS','JavaScript','SVG'],link:'https://instagram.com/anshu.cq'}];
+const SKILLS=['HTML5','CSS3','JavaScript (ES6+)','SVG','Canvas','Three.js','CSS animation','Game development','PWA','Responsive web','Dark mode','Skeleton UI','Accessibility','Performance','Semantic code','Cross-browser testing'];
+const SV=[['Web apps','Fast, hand-coded apps in a single file that you can host anywhere.'],['PWAs','Installable apps that feel native and keep working offline.'],['UI redesign','Modern, minimal interfaces that make your product feel premium.'],['Interactive & games','Canvas, Three.js and playful experiences people remember.']];
+const ST=[['Discover','We talk goals, audience and what great looks like.'],['Design','Layout, type and motion, kept bold and clear.'],['Build','Hand-coded, responsive and accessible.'],['Ship','Tested, optimised and ready to host anywhere.']];
 
-            document.getElementById('volume-slider').value = savedVolume;
-            document.getElementById('volume-val').innerText = `${savedVolume}%`;
+/* render */
+$('#mt2').innerHTML=(()=>{const t=['Frontend','PWA','Three.js','Games','Single-file','Creator'].map(x=>`<span>${x}</span>`).join('');return t+t})();
+$('#wl').innerHTML=PROJ.map((p,i)=>`<div class="wr rv" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.t}"><span class="n">0${i+1}</span><h3>${p.t}</h3><span class="mono c">${p.cat}</span><span class="arr">${ARW}</span><div class="pv"><svg viewBox="0 0 120 70">${ART[p.id]}</svg></div></div>`).join('')+`<a class="wr rv" href="#contact"><span class="n">+</span><h3>Your project</h3><span class="mono c">Next</span><span class="arr">${ARW}</span></a>`;
+$('#tg').innerHTML=SKILLS.map(x=>`<span>${x}</span>`).join('');
+$('#sv').innerHTML=SV.map((s,i)=>`<a class="sr rv" href="#contact"><span class="mono">0${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p><span class="arr">${ARW}</span></a>`).join('');
+$('#stp').innerHTML=ST.map((s,i)=>`<div class="rv"><b>0${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('#stmt').innerHTML=$('#stmt').textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+$('#s1').dataset.to=PROJ.length;$('#s2').dataset.to=SKILLS.length;
 
-            syncSettingsButtonIndicators();
-            lucide.createIcons();
-            renderProjects();
+/* utils */
+function toast(m){const t=$('#tt');t.textContent=m;t.classList.add('on');clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove('on'),2200)}
+const syncT=()=>$('meta[name=theme-color]').content=root.classList.contains('light')?'#f5f0ea':'#09090b';syncT();
+$('#th').onclick=()=>{root.classList.toggle('light');try{localStorage.setItem('pf2-theme',root.classList.contains('light')?'light':'dark')}catch(e){}syncT()};
+const mo=$('#mo');
+const menu=o=>{mo.classList.toggle('on',o);$('#mn').setAttribute('aria-expanded',o);$('#mt').textContent=o?'Close':'Menu';document.body.classList.toggle('lock',o)};
+$('#mn').onclick=()=>menu(!mo.classList.contains('on'));
+mo.onclick=e=>{if(e.target.closest('a'))menu(false)};
+const clock=()=>$('#clk').textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:true});clock();setInterval(clock,30000);
 
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('Service Worker Active:', reg.scope))
-                    .catch(err => console.error('Service Worker Registration Error:', err));
-            }
-        });
+/* typewriter */
+(()=>{const R=['frontend developer.','PWA builder.','Three.js tinkerer.','game creator.','pixel perfectionist.'],el=$('#ty');if(reduce){el.textContent=R[0];return}
+let i=0,j=0,d=false;const tk=()=>{const w=R[i];el.textContent=w.slice(0,j);if(!d&&j===w.length){d=true;return setTimeout(tk,1600)}if(d&&j===0){d=false;i=(i+1)%R.length}j+=d?-1:1;setTimeout(tk,d?35:85)};tk()})();
 
-        function playSynthSound(type) {
-            try {
-                const currentProfile = localStorage.getItem('storm-sound') || 'mech';
-                if (currentProfile === 'none') return;
+/* reveal + counters */
+const cnt=el=>{const to=+el.dataset.to,t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1400,1);el.firstChild.textContent=Math.round(to*(1-Math.pow(1-p,4)));p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-to]').forEach(cnt);io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
 
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
+/* scroll effects */
+const nav=$('#nav'),bar=$('#prog'),words=$$('.stmt .w'),img=$('#pimg');let tk2=false;
+const onS=()=>{tk2=false;const y=scrollY,h=document.documentElement;bar.style.width=y/(h.scrollHeight-innerHeight||1)*100+'%';nav.classList.toggle('sc',y>40);
+ if(y<innerHeight*1.2)img.style.setProperty('--py',y*.12+'px');
+ if(!reduce)words.forEach(w=>{const r=w.getBoundingClientRect(),p=(innerHeight*.88-r.top)/(innerHeight*.38);w.style.opacity=.14+.86*Math.max(0,Math.min(1,p))})};
+addEventListener('scroll',()=>{if(!tk2){tk2=true;requestAnimationFrame(onS)}},{passive:true});onS();
 
-                const currentVol = parseInt(localStorage.getItem('storm-volume') || '50') / 100;
-                
-                if (type === 'click') {
-                    if (currentProfile === 'mech') {
-                        osc.type = 'sawtooth';
-                        osc.frequency.setValueAtTime(120, ctx.currentTime);
-                        gain.gain.setValueAtTime(0.04 * currentVol, ctx.currentTime);
-                        gain.gain.exponentialRampToValueAtTime(0.01 * currentVol, ctx.currentTime + 0.05);
-                        osc.stop(ctx.currentTime + 0.06);
-                    } else if (currentProfile === 'arcade') {
-                        osc.type = 'square';
-                        osc.frequency.setValueAtTime(450, ctx.currentTime);
-                        gain.gain.setValueAtTime(0.06 * currentVol, ctx.currentTime);
-                        gain.gain.exponentialRampToValueAtTime(0.01 * currentVol, ctx.currentTime + 0.1);
-                        osc.stop(ctx.currentTime + 0.12);
-                    } else {
-                        osc.type = 'sine';
-                        osc.frequency.setValueAtTime(300, ctx.currentTime);
-                        gain.gain.setValueAtTime(0.03 * currentVol, ctx.currentTime);
-                        gain.gain.exponentialRampToValueAtTime(0.01 * currentVol, ctx.currentTime + 0.08);
-                        osc.stop(ctx.currentTime + 0.1);
-                    }
-                    osc.start();
-                } else if (type === 'correct') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-                    gain.gain.setValueAtTime(0.08 * currentVol, ctx.currentTime);
-                    osc.start();
-                    setTimeout(() => { osc.frequency.setValueAtTime(659.25, ctx.currentTime); }, 80);
-                    gain.gain.exponentialRampToValueAtTime(0.01 * currentVol, ctx.currentTime + 0.4);
-                    osc.stop(ctx.currentTime + 0.45);
-                } else if (type === 'error') {
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(140, ctx.currentTime);
-                    gain.gain.setValueAtTime(0.1 * currentVol, ctx.currentTime);
-                    osc.start();
-                    gain.gain.exponentialRampToValueAtTime(0.01 * currentVol, ctx.currentTime + 0.2);
-                    osc.stop(ctx.currentTime + 0.25);
-                }
-            } catch (e) {}
-        }
+/* project preview + modal */
+const fp=$('#fp');let fx=0,fy=0,tx=0,ty=0;
+if(matchMedia('(hover:hover) and (min-width:761px)').matches){
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+ (function loop(){fx+=(tx-fx)*.14;fy+=(ty-fy)*.14;fp.style.transform=`translate(${fx+28}px,${fy-90}px) rotate(${(tx-fx)*.04}deg)`;requestAnimationFrame(loop)})();
+ $('#wl').addEventListener('pointerover',e=>{const r=e.target.closest('.wr[data-id]');if(r){fp.querySelector('svg').innerHTML=ART[r.dataset.id];fp.classList.add('on')}else fp.classList.remove('on')});
+ $('#wl').addEventListener('pointerleave',()=>fp.classList.remove('on'))}
+const md=$('#md');let lastF=null;
+function openP(id){const p=PROJ.find(x=>x.id===id);lastF=document.activeElement;
+ $('#mb').innerHTML=`<div class="art"><svg viewBox="0 0 120 70">${ART[p.id]}</svg></div><span class="mono">${p.cat}</span><h3 id="pt">${p.t}</h3><p>${p.long}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${p.stack.map(x=>`<span>${x}</span>`).join('')}</div><div class="acts">${p.link?`<a class="btn" href="${p.link}" target="_blank" rel="noopener">Visit live ${ARW}</a>`:''}<button class="btn o" id="mc">Close</button></div>`;
+ fp.classList.remove('on');md.classList.add('on');document.body.classList.add('lock');$('#mc').focus();$('#mc').onclick=closeP}
+function closeP(){md.classList.remove('on');document.body.classList.remove('lock');lastF&&lastF.focus()}
+$('#wl').onclick=e=>{const r=e.target.closest('.wr[data-id]');if(r)openP(r.dataset.id)};
+$('#wl').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.wr[data-id]')){e.preventDefault();openP(e.target.dataset.id)}};
+md.onclick=e=>{if(e.target===md)closeP()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeP();menu(false)}});
 
-        const switchIndicator = document.getElementById('switch-indicator');
-        function syncThemeProperties(mode) {
-            const html = document.documentElement;
-            if (mode === 'dark') {
-                html.classList.add('dark');
-                switchIndicator.style.transform = 'translateX(calc(100% + 4px))';
-                switchIndicator.style.borderRadius = '65% 35% 45% 55% / 40% 45% 55% 60%';
-            } else {
-                html.classList.remove('dark');
-                switchIndicator.style.transform = 'translateX(0px)';
-                switchIndicator.style.borderRadius = '35% 65% 55% 45% / 45% 40% 60% 55%';
-            }
-        }
+/* contact */
+$('#cf').onsubmit=e=>{e.preventDefault();const n=$('#fn').value.trim(),m=$('#fe').value.trim(),g=$('#fm').value.trim();
+ if(!n||!/^\S+@\S+\.\S+$/.test(m)||g.length<5){toast('Please fill all fields with a valid email');return}
+ location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Portfolio enquiry from '+n)}&body=${encodeURIComponent(g+'\n\n'+n+'\n'+m)}`;toast('Opening your email app')};
+$('#ml').addEventListener('contextmenu',()=>navigator.clipboard&&navigator.clipboard.writeText(EMAIL).then(()=>toast('Email copied')));
 
-        function toggleTheme() {
-            playSynthSound('click');
-            theme = (theme === 'dark') ? 'light' : 'dark';
-            localStorage.setItem('theme', theme);
-            syncThemeProperties(theme);
-            triggerToast(theme === 'dark');
-        }
+/* cursor + magnetic */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=$('#cur');
+ addEventListener('pointermove',e=>{c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;c.classList.toggle('hov',!!e.target.closest('a,button,.wr,.tl,.fld'))});
+ $$('[data-m]').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})})}
 
-        const themeSwitch = document.getElementById('dual-theme-switch');
-        themeSwitch.addEventListener('click', toggleTheme);
-
-        function triggerToast(isDarkTheme) {
-            iziToast.destroy();
-            if (isDarkTheme) {
-                iziToast.show({
-                    title: 'Dark Mode',
-                    message: 'Welcome back to terminal layout architectures!',
-                    position: 'topRight',
-                    theme: 'dark',
-                    backgroundColor: '#161616',
-                    titleColor: 'var(--accent-color, #FF4F18)',
-                    messageColor: '#E2E8F0',
-                    progressBarColor: 'var(--accent-color, #FF4F18)',
-                    timeout: 2500,
-                });
-            } else {
-                iziToast.show({
-                    title: 'Light Mode',
-                    message: 'Bright view layout active!',
-                    position: 'topRight',
-                    theme: 'light',
-                    backgroundColor: '#FFFFFF',
-                    titleColor: 'var(--accent-color, #FF4F18)',
-                    messageColor: '#1F2937',
-                    progressBarColor: 'var(--accent-color, #FF4F18)',
-                    timeout: 2500,
-                });
-            }
-        }
-
-        function applySystemFont(fontName) {
-            localStorage.setItem('vitcore_font', fontName);
-            document.documentElement.style.setProperty('--font-primary', fontName);
-            
-            document.querySelectorAll('[id^="font-btn-"]').forEach(btn => {
-                btn.className = "p-2 text-left rounded-lg border border-neutral-200 dark:border-neutral-800 text-xs font-bold transition-all bg-transparent text-slate-700 dark:text-neutral-300 truncate";
-            });
-            const targetId = `font-btn-${fontName.replace(/\s+/g, '-')}`;
-            const activeBtn = document.getElementById(targetId);
-            if (activeBtn) {
-                activeBtn.className = "p-2 text-left rounded-lg border-2 border-brand-blue bg-neutral-200/50 dark:bg-neutral-800/50 text-xs font-bold transition-all truncate";
-            }
-        }
-
-        function applyFontScale(scale) {
-            localStorage.setItem('vitcore_scale', scale);
-            let htmlSize = '100%';
-            let textVal = '100% (Normal)';
-
-            if (scale === 'small') {
-                htmlSize = '90%';
-                textVal = '90% (Small)';
-            } else if (scale === 'large') {
-                htmlSize = '110%';
-                textVal = '110% (Large)';
-            } else if (scale === 'extra') {
-                htmlSize = '120%';
-                textVal = '120% (Extra)';
-            }
-
-            document.documentElement.style.fontSize = htmlSize;
-            document.getElementById('font-scale-val').innerText = textVal;
-
-            document.querySelectorAll('[id^="scale-btn-"]').forEach(btn => {
-                btn.className = "p-2 text-xs font-bold border border-neutral-200 dark:border-neutral-800 rounded-lg transition-all text-neutral-700 dark:text-neutral-300 bg-transparent";
-            });
-            const activeScaleBtn = document.getElementById(`scale-btn-${scale}`);
-            if (activeScaleBtn) {
-                activeScaleBtn.className = "p-2 text-xs font-bold border-2 border-brand-blue bg-neutral-200/30 dark:bg-neutral-800/30 rounded-lg transition-all";
-            }
-        }
-
-        function simulateFontInstallation() {
-            playSynthSound('click');
-            Swal.fire({
-                title: 'Compiling Workspace Fonts',
-                text: 'Generating typography arrays...',
-                allowOutsideClick: false,
-                didOpen: () => {
-                    Swal.showLoading();
-                    setTimeout(() => {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Compilation Success',
-                            text: 'System font configurations loaded.',
-                            confirmButtonColor: 'var(--accent-color, #FF4F18)'
-                        });
-                    }, 1500);
-                }
-            });
-        }
-
-        function applyAccentColor(colorHex) {
-            localStorage.setItem('vitcore_accent', colorHex);
-            
-            let r = parseInt(colorHex.slice(1, 3), 16);
-            let g = parseInt(colorHex.slice(3, 5), 16);
-            let b = parseInt(colorHex.slice(5, 7), 16);
-            let alphaColor = `rgba(${r}, ${g}, ${b}, 0.1)`;
-
-            document.documentElement.style.setProperty('--accent-color', colorHex);
-            document.documentElement.style.setProperty('--accent-color-alpha', alphaColor);
-
-            let styleTag = document.getElementById('dynamic-accent-style');
-            if (!styleTag) {
-                styleTag = document.createElement('style');
-                styleTag.id = 'dynamic-accent-style';
-                document.head.appendChild(styleTag);
-            }
-            styleTag.innerHTML = `
-                .text-orangeAccent { color: ${colorHex} !important; }
-                .bg-orangeAccent { background-color: ${colorHex} !important; }
-                .border-orangeAccent { border-color: ${colorHex} !important; }
-                .hover\\:text-orangeAccent:hover { color: ${colorHex} !important; }
-                .hover\\:bg-orangeAccent\\/95:hover { background-color: ${colorHex}e6 !important; }
-            `;
-
-            document.querySelectorAll('.accent-selector-btn').forEach(btn => {
-                if (btn.getAttribute('data-color') === colorHex) {
-                    btn.classList.add('ring-4', 'ring-offset-2', 'dark:ring-offset-neutral-950', 'ring-neutral-400');
-                } else {
-                    btn.classList.remove('ring-4', 'ring-offset-2', 'dark:ring-offset-neutral-950', 'ring-neutral-400');
-                }
-            });
-        }
-
-        function openWorkDetail(title, tech, desc, url) {
-            playSynthSound('click');
-            Swal.fire({
-                title: title,
-                html: `
-                    <div class="text-left space-y-3 font-sans">
-                        <p class="text-sm text-neutral-500 dark:text-neutral-400">${desc}</p>
-                        <div class="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-xl font-mono text-xs">
-                            <span class="text-orangeAccent" style="color: var(--accent-color, #FF4F18);">Active Frame Tech:</span> ${tech}
-                        </div>
-                    </div>
-                `,
-                background: document.documentElement.classList.contains('dark') ? '#161616' : '#FFFFFF',
-                color: document.documentElement.classList.contains('dark') ? '#FFFFFF' : '#111111',
-                showCancelButton: true,
-                cancelButtonText: 'Dismiss',
-                confirmButtonColor: 'var(--accent-color, #FF4F18)',
-                confirmButtonText: 'Access Subdomain',
-                customClass: {
-                    popup: 'rounded-3xl border border-neutral-200 dark:border-neutral-800 font-sans'
-                }
-            }).then((res) => {
-                if (res.isConfirmed) {
-                    window.open(url, '_blank');
-                }
-            });
-        }
-
-        // Direct mail dispatch CTA action pointing cleanly to vitcoore@gmail.com
-        function handleMailContact() {
-            playSynthSound('correct');
-            window.location.href = "mailto:vitcoore@gmail.com?subject=Project%20Inquiry%20-%20Anshu%20Rajhans&body=Hi%20Anshu,%0D%0A%0D%0AI%20would%20like%20to%20discuss%20a%20project%20collaboration%20with%20you.";
-        }
-
-        function renderProjects() {
-            const container = document.getElementById('projects-grid-container');
-            container.innerHTML = '';
-
-            projectsList.forEach((item) => {
-                const card = document.createElement('div');
-                card.onclick = () => openWorkDetail(item.title, item.tech, item.desc, item.url);
-                card.className = "group cursor-pointer p-4 rounded-3xl border border-neutral-200 dark:border-neutral-800 hover:border-orangeAccent transition-all bg-white dark:bg-cardDark shadow-sm hover:shadow-md";
-                card.innerHTML = `
-                    <div class="relative rounded-2xl h-48 sm:h-52 bg-stone-100 dark:bg-neutral-900 flex items-center justify-center p-6 border border-neutral-200 dark:border-neutral-800 overflow-hidden">
-                        ${item.previewSvg}
-                    </div>
-                    <h4 class="font-syne font-bold text-base sm:text-lg group-hover:text-orangeAccent transition-colors truncate mt-3" style="--hover-color: var(--accent-color, #FF4F18);">${item.title}</h4>
-                    <div class="flex justify-between text-[10px] sm:text-xs text-neutral-500 mt-1 font-mono">
-                        <span>${item.tech}</span>
-                        <span>Deploy Active</span>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function openSettingsPage() {
-            playSynthSound('click');
-            syncSettingsButtonIndicators();
-            const page = document.getElementById('settings-page');
-            page.classList.remove('translate-x-full');
-            page.classList.add('translate-x-0');
-        }
-
-        function closeSettingsPage() {
-            playSynthSound('click');
-            const page = document.getElementById('settings-page');
-            page.classList.remove('translate-x-0');
-            page.classList.add('translate-x-full');
-        }
-
-        function updateVolume(val) {
-            localStorage.setItem('storm-volume', val);
-            document.getElementById('volume-val').innerText = `${val}%`;
-        }
-
-        function updateSoundConfig(profile) {
-            playSynthSound('click');
-            localStorage.setItem('storm-sound', profile);
-            syncSettingsButtonIndicators();
-        }
-
-        function syncSettingsButtonIndicators() {
-            const sound = localStorage.getItem('storm-sound') || 'mech';
-            ['mech', 'arcade', 'soft', 'none'].forEach(id => {
-                const btn = document.getElementById(`cfg-sound-${id}`);
-                if(btn) {
-                    btn.className = (id === sound)
-                        ? "p-2 text-[10px] font-bold border-2 border-orangeAccent bg-orangeAccent/10 text-orangeAccent rounded-lg transition-all"
-                        : "p-2 text-[10px] font-bold border border-neutral-200 dark:border-neutral-800 bg-transparent text-neutral-700 dark:text-neutral-300 rounded-lg transition-all";
-                }
-            });
-        }
-
-        function handleContactSubmit(e) {
-            e.preventDefault();
-            playSynthSound('correct');
-            const name = document.getElementById('form-name').value;
-            showToast(`Signal dispatched. Thanks, ${name}!`);
-            
-            document.getElementById('form-name').value = '';
-            document.getElementById('form-email').value = '';
-            document.getElementById('form-topic').value = '';
-            document.getElementById('form-msg').value = '';
-        }
-
-        function showToast(text) {
-            iziToast.destroy();
-            iziToast.show({
-                title: 'Notification',
-                message: text,
-                position: 'topRight',
-                theme: 'dark',
-                backgroundColor: '#161616',
-                titleColor: 'var(--accent-color, #FF4F18)',
-                messageColor: '#E2E8F0',
-                progressBarColor: 'var(--accent-color, #FF4F18)',
-                timeout: 3000
-            });
-        }
-
-        function triggerViewAll() {
-            playSynthSound('click');
-            window.open('https://github.com/kushmil', '_blank');
-        }
-
-        function openPolicy(type) {
-            Swal.fire({
-                title: type,
-                text: 'This is placeholder information representing Anshu Rajhans portfolio compliance rules.',
-                confirmButtonColor: 'var(--accent-color, #FF4F18)',
-                background: document.documentElement.classList.contains('dark') ? '#161616' : '#FFFFFF',
-                color: document.documentElement.classList.contains('dark') ? '#FFFFFF' : '#111111',
-                customClass: {
-                    popup: 'rounded-2xl'
-                }
-            });
-        }
-
-        const serviceItems = document.querySelectorAll('.service-item');
-        const mockupContainer = document.getElementById('service-mockup-container');
-        const mockupNumber = document.getElementById('service-mockup-number');
-        const mockupText = document.getElementById('service-mockup-text');
-
-        const serviceThemes = {
-            '01': { bg: 'linear-gradient(135deg, var(--accent-color, #FF4F18) 0%, #FFA07A 100%)', text: 'Frontend Architectures' },
-            '02': { bg: 'linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%)', text: 'Backend Engineering' },
-            '03': { bg: 'linear-gradient(135deg, #10B981 0%, #059669 100%)', text: 'Cross-Platform Mobile' },
-            '04': { bg: 'linear-gradient(135deg, #EC4899 0%, #F43F5E 100%)', text: 'DevOps & Database Design' }
-        };
-
-        serviceItems.forEach(item => {
-            item.addEventListener('mouseenter', () => {
-                const num = item.dataset.num;
-                const theme = serviceThemes[num];
-                if (theme) {
-                    mockupContainer.style.background = theme.bg;
-                    mockupNumber.textContent = num;
-                    mockupText.textContent = theme.text;
-                    
-                    const innerMock = document.getElementById('service-mockup-item');
-                    innerMock.classList.add('scale-105', 'rotate-0');
-                    setTimeout(() => {
-                        innerMock.classList.remove('scale-105', 'rotate-0');
-                    }, 300);
-                }
-
-                serviceItems.forEach(sib => {
-                    if (sib !== item) sib.classList.add('opacity-30');
-                });
-            });
-
-            item.addEventListener('mouseleave', () => {
-                serviceItems.forEach(sib => sib.classList.remove('opacity-30'));
-            });
-        });
-    </script>
+/* loader */
+let loaded=document.readyState==='complete',n=0;addEventListener('load',()=>loaded=true);
+const iv=setInterval(()=>{n=Math.min(n+Math.ceil(Math.random()*7),loaded?100:90);$('#ln').textContent=n;$('#lb').style.width=n+'%';
+ if(n>=100){clearInterval(iv);setTimeout(()=>{$('#ld').classList.add('out');document.body.classList.remove('lock');document.body.classList.add('ready');setTimeout(()=>$('#ld').remove(),1100)},300)}},45);
+</script>
 </body>
 </html>
